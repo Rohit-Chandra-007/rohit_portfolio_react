@@ -1,0 +1,20 @@
+<svg width="640" height="640" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="640" rx="48" fill="#07111F"/>
+  <circle cx="320" cy="320" r="220" fill="url(#paint0_radial)"/>
+  <path d="M180 466C204 390 258 352 320 352C382 352 436 390 460 466" fill="#0E243D"/>
+  <path d="M247 276C247 230.16 284.16 193 330 193C375.84 193 413 230.16 413 276V309C413 354.84 375.84 392 330 392C284.16 392 247 354.84 247 309V276Z" fill="#FFD8B5"/>
+  <path d="M244 270C244 213.114 290.114 167 347 167H353C409.886 167 456 213.114 456 270V286H436C423.85 286 412.55 279.691 405.36 269.346L391 248L345.515 278.323C327.768 290.154 306.916 296.5 285.586 296.5H244V270Z" fill="#112F50"/>
+  <rect x="252" y="428" width="171" height="58" rx="29" fill="#7DD3FC"/>
+  <rect x="270" y="438" width="136" height="12" rx="6" fill="#07111F"/>
+  <rect x="114" y="102" width="116" height="84" rx="24" fill="#0E243D"/>
+  <path d="M153 144H191" stroke="#C7F464" stroke-width="12" stroke-linecap="round"/>
+  <path d="M449 122H529C542.255 122 553 132.745 553 146V210C553 223.255 542.255 234 529 234H468L449 253V122Z" fill="#FF7A59"/>
+  <path d="M478 159H524" stroke="#07111F" stroke-width="12" stroke-linecap="round"/>
+  <path d="M478 190H508" stroke="#07111F" stroke-width="12" stroke-linecap="round"/>
+  <defs>
+    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 320) rotate(90) scale(220)">
+      <stop stop-color="#0E243D"/>
+      <stop offset="1" stop-color="#07111F"/>
+    </radialGradient>
+  </defs>
+</svg>
