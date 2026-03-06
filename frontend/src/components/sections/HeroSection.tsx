@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import type { About } from "../../types";
 import { useTypingEffect } from "../../hooks/useTypingEffect";
 
+const FOCUS_WORDS = ["Laravel APIs", "React dashboards", "MySQL schemas", "Developer tooling"] as const;
+
 export function HeroSection({ about }: { about: About }) {
-  const typed = useTypingEffect(["Laravel APIs", "React dashboards", "MySQL schemas", "Developer tooling"]);
+  const typed = useTypingEffect(FOCUS_WORDS);
 
   return (
     <section className="grid gap-10 py-16 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-24">
@@ -15,7 +17,7 @@ export function HeroSection({ about }: { about: About }) {
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">{about.subheadline}</p>
         <div className="mt-6 rounded-2xl border border-aqua/20 bg-white/5 px-4 py-3 text-lg text-slate-100">
-          Focus area: <span className="text-lime">{typed}</span>
+          Focus area: <span className="inline-block min-w-[18ch] text-lime">{typed}</span>
         </div>
         <div className="mt-8 flex flex-wrap gap-4">
           <Link to="/projects" className="rounded-full bg-aqua px-6 py-3 font-medium text-ink">

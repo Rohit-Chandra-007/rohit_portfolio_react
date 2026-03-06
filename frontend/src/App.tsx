@@ -12,6 +12,8 @@ import { ProjectDetailPage } from "./pages/ProjectDetailPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { SkillsPage } from "./pages/SkillsPage";
 import { AboutAdminPage } from "./pages/admin/AboutAdminPage";
+import { BlogCreateAdminPage } from "./pages/admin/BlogCreateAdminPage";
+import { BlogEditAdminPage } from "./pages/admin/BlogEditAdminPage";
 import { BlogsAdminPage } from "./pages/admin/BlogsAdminPage";
 import { DashboardPage } from "./pages/admin/DashboardPage";
 import { LoginPage } from "./pages/admin/LoginPage";
@@ -40,6 +42,8 @@ export default function App({ seoContext }: { seoContext?: SEOContextValue }) {
             <Route index element={<DashboardPage />} />
             <Route path="projects" element={<ProjectsAdminPage />} />
             <Route path="blogs" element={<BlogsAdminPage />} />
+            <Route path="blogs/create" element={<BlogCreateAdminPage />} />
+            <Route path="blogs/:id/edit" element={<BlogEditAdminPage />} />
             <Route path="skills" element={<SkillsAdminPage />} />
             <Route path="about" element={<AboutAdminPage />} />
           </Route>

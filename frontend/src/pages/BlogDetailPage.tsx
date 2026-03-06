@@ -1,3 +1,4 @@
+import { EditorJsRenderer } from "../components/EditorJsRenderer";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { PageTransition } from "../components/PageTransition";
@@ -48,8 +49,8 @@ export function BlogDetailPage() {
           {blog.published_at ? new Date(blog.published_at).toLocaleDateString() : "Draft"}
         </p>
         <h1 className="mt-4 font-display text-4xl font-bold text-white">{blog.title}</h1>
-        <div className="prose prose-invert mt-6 max-w-3xl whitespace-pre-line text-slate-200">
-          {blog.content}
+        <div className="mt-8 max-w-3xl">
+          <EditorJsRenderer content={blog.content} />
         </div>
       </article>
     </PageTransition>

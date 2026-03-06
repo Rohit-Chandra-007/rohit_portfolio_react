@@ -1,15 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PageTransition } from "../components/PageTransition";
-import { SectionHeading } from "../components/SectionHeading";
 import { TimelineSection } from "../components/sections/TimelineSection";
 import { SEO } from "../components/SEO";
 import { api } from "../api/client";
 import { usePublicSiteData } from "../context/PublicSiteDataContext";
+import { useGsapReveal } from "../hooks/useGsapReveal";
 import type { About } from "../types";
 
 export function AboutPage() {
+  const scopeRef = useRef<HTMLElement | null>(null);
   const initialData = usePublicSiteData();
   const [about, setAbout] = useState<About | null>(initialData.about);
+
+  useGsapReveal(scopeRef, [about?.headline]);
 
   useEffect(() => {
     void api.getAbout().then(setAbout).catch(() => undefined);
@@ -20,17 +23,24 @@ export function AboutPage() {
   return (
     <PageTransition>
       <SEO title="About" description="About the developer, skills, and experience timeline." canonicalPath="/about" />
-      <section className="py-16">
-        <SectionHeading eyebrow="About" title={about.headline} body={about.bio} />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+      <section ref={scopeRef} className="space-y-10 px-5 py-10 md:px-12">
+        <div data-reveal className="terminal-sheet">
+          <p className="terminal-comment">&lt;!-- About section --&gt;</p>
+          <h1 className="terminal-section-title mt-5">{about.headline}</h1>
+          <p className="mt-8 max-w-4xl font-mono text-[1.08rem] leading-[1.7] text-[#b6b6b6]">{about.bio}</p>
+        </div>
+        <div data-reveal className="grid gap-6 md:grid-cols-3">
           {about.stats?.map((stat) => (
-            <div key={stat.label} className="rounded-[24px] border border-white/10 bg-white/5 p-5">
-              <p className="text-sm uppercase tracking-[0.2em] text-slate-400">{stat.label}</p>
-              <p className="mt-3 font-display text-3xl font-bold text-white">{stat.value}</p>
+            <div key={stat.label} className="terminal-stat">
+              <span className="terminal-stat__label">{stat.label}</span>
+              <strong>{stat.value}</strong>
             </div>
           ))}
         </div>
-        <TimelineSection timeline={about.timeline} />
+        <div data-reveal className="terminal-sheet">
+          <p className="terminal-comment">&lt;!-- Timeline section --&gt;</p>
+          <TimelineSection timeline={about.timeline} />
+        </div>
       </section>
     </PageTransition>
   );

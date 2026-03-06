@@ -80,6 +80,10 @@ export const api = {
     request<Blog[]>("/admin/blogs", {
       headers: { Authorization: `Bearer ${token}` },
     }, fallbackBlogs),
+  getAdminBlog: (token: string, id: number) =>
+    request<Blog>(`/admin/blogs/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    }, fallbackBlogs[0]),
   saveBlog: (token: string, payload: Partial<Blog>) =>
     request<Blog>(payload.id ? `/admin/blogs/${payload.id}` : "/admin/blogs", {
       method: payload.id ? "PUT" : "POST",

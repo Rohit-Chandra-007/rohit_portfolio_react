@@ -1,9 +1,9 @@
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-ink/90">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-slate-400 md:flex-row md:items-center md:justify-between md:px-6">
-        <p>Built with React, TypeScript, TailwindCSS, Framer Motion, Laravel, and MySQL.</p>
-        <p>Admin login: admin@portfolio.dev / password123</p>
+    <footer className="border-t border-white/10 bg-[#111111]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm text-[#9d9d9d] md:px-6">
+        <p>rohit.info session active. Scroll the center pane to move through the document.</p>
+        <p>Built with React, Laravel, Editor.js, and a terminal-style motion system.</p>
       </div>
     </footer>
   );
