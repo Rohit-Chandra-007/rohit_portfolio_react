@@ -36,7 +36,7 @@ export function SkillsAdminPage() {
           { label: "Proficiency", render: (skill) => `${skill.proficiency}%` },
         ]}
         onEdit={setDraft}
-        onDelete={(skill) => token && void api.deleteSkill(token, skill.id).then(refresh)}
+        onDelete={(skill) => token && void api.deleteSkill(token, skill.id).then(() => { refresh(); })}
       />
       <form onSubmit={handleSubmit} className="rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-glow">
         <h2 className="font-display text-2xl font-semibold text-white">{draft.id ? "Edit skill" : "New skill"}</h2>

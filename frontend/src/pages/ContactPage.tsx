@@ -6,9 +6,9 @@ import { SEO } from "../components/SEO";
 export function ContactPage() {
   return (
     <PageTransition>
-      <SEO title="Contact" description="Portfolio contact form posting to the Laravel backend." canonicalPath="/contact" />
+      <SEO title="Contact" description="Contact Rohit about backend systems, APIs, integrations, or engineering roles." canonicalPath="/contact" />
       <section className="py-16">
-        <SectionHeading eyebrow="Contact" title="Let’s build something useful." body="I’m available for backend-heavy product work, platform architecture, and admin tooling." />
+        <SectionHeading eyebrow="Contact" title="Let’s build reliable backend systems." body="I’m available for API development, workflow automation, payment integrations, and backend product engineering." />
         <div className="mt-8 max-w-3xl">
           <ContactForm />
         </div>

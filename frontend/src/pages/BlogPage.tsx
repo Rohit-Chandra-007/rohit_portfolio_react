@@ -20,11 +20,11 @@ export function BlogPage() {
 
   return (
     <PageTransition>
-      <SEO title="Blog" description="Engineering writing from the portfolio backend." canonicalPath="/blog" />
+      <SEO title="Blog" description="Engineering notes on APIs, performance, workflows, and backend delivery." canonicalPath="/blog" />
       <section ref={scopeRef} className="space-y-10 px-5 py-10 md:px-12">
         <div data-reveal className="terminal-sheet">
           <p className="terminal-comment">&lt;!-- Writing archive --&gt;</p>
-          <h1 className="terminal-section-title mt-5">Notes on shipping systems, interfaces, and maintainable delivery.</h1>
+          <h1 className="terminal-section-title mt-5">Notes on workflow design, API performance, integrations, and production backend delivery.</h1>
         </div>
         <div className="grid gap-8 lg:grid-cols-2">
           {blogs.map((blog) => <BlogCard key={blog.id} blog={blog} />)}

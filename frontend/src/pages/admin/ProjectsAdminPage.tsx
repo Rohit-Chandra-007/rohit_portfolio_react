@@ -36,7 +36,7 @@ export function ProjectsAdminPage() {
           { label: "Featured", render: (project) => (project.featured ? "Yes" : "No") },
         ]}
         onEdit={setDraft}
-        onDelete={(project) => token && void api.deleteProject(token, project.id).then(refresh)}
+        onDelete={(project) => token && void api.deleteProject(token, project.id).then(() => { refresh(); })}
       />
       <form onSubmit={handleSubmit} className="rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-glow">
         <h2 className="font-display text-2xl font-semibold text-white">{draft.id ? "Edit project" : "New project"}</h2>

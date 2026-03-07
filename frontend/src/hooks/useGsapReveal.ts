@@ -22,25 +22,45 @@ export function useGsapReveal(scopeRef: RefObject<HTMLElement | null>, dependenc
       gsap.registerPlugin(ScrollTrigger);
 
       const context = gsap.context(() => {
-        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element, index) => {
+        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
           gsap.fromTo(
             element,
-            { autoAlpha: 0, y: 44 },
+            {
+              autoAlpha: 0,
+              y: 50,
+              clipPath: "inset(0 0 100% 0)"
+            },
             {
               autoAlpha: 1,
-              delay: index * 0.06,
-              duration: 1,
-              ease: "power2.out",
+              y: 0,
+              clipPath: "inset(0 0 0% 0)",
+              duration: 1.2,
+              ease: "power3.out",
               scrollTrigger: {
                 trigger: element,
-                start: "top 92%",
+                start: "top 85%",
                 toggleActions: "play none none reverse",
+                scroller: ".terminal-main"
               },
-              y: 0,
             }
           );
         });
-      }, scopeRef.current);
+
+        const watermark = document.querySelector('.terminal-since-watermark');
+        if (watermark) {
+          gsap.to(watermark, {
+            x: -200,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+              scroller: ".terminal-main"
+            }
+          });
+        }
+      }, scopeRef.current!);
 
       cleanup = () => context.revert();
     })();

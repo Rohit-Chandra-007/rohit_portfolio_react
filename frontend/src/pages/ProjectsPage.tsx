@@ -20,11 +20,11 @@ export function ProjectsPage() {
 
   return (
     <PageTransition>
-      <SEO title="Projects" description="Dynamic portfolio projects fetched from the backend API." canonicalPath="/projects" />
+      <SEO title="Projects" description="Backend and integration projects drawn from Rohit's engineering work." canonicalPath="/projects" />
       <section ref={scopeRef} className="space-y-10 px-5 py-10 md:px-12">
         <div data-reveal className="terminal-sheet">
           <p className="terminal-comment">&lt;!-- Projects index --&gt;</p>
-          <h1 className="terminal-section-title mt-5">Portfolio work shipped with clean contracts and deliberate UI.</h1>
+          <h1 className="terminal-section-title mt-5">Projects built around APIs, schema design, real-time workflows, and dependable integrations.</h1>
         </div>
         <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => <ProjectCard key={project.id} project={project} />)}

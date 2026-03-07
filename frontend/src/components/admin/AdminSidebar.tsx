@@ -7,7 +7,7 @@ const items = [
   ["/admin/blogs", "Blog Posts", PencilLine],
   ["/admin/skills", "Skills", Wrench],
   ["/admin/about", "About", UserCircle2],
-];
+] as const;
 
 export function AdminSidebar() {
   return (

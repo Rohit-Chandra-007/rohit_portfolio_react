@@ -22,7 +22,7 @@ export function AboutPage() {
 
   return (
     <PageTransition>
-      <SEO title="About" description="About the developer, skills, and experience timeline." canonicalPath="/about" />
+      <SEO title="About" description="About Rohit, his backend engineering experience, and technical foundation." canonicalPath="/about" />
       <section ref={scopeRef} className="space-y-10 px-5 py-10 md:px-12">
         <div data-reveal className="terminal-sheet">
           <p className="terminal-comment">&lt;!-- About section --&gt;</p>
