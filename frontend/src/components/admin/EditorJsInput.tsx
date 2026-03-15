@@ -53,10 +53,13 @@ export function EditorJsInput({
         import("@editorjs/paragraph"),
         import("@editorjs/list"),
         import("@editorjs/quote"),
+        // @ts-ignore
         import("@editorjs/checklist"),
         import("@editorjs/delimiter"),
         import("@editorjs/code"),
+        // @ts-ignore
         import("@editorjs/marker"),
+        // @ts-ignore
         import("@editorjs/inline-code"),
       ]);
 
@@ -67,19 +70,19 @@ export function EditorJsInput({
       const editor = new EditorJS({
         autofocus: true,
         data: initialValueRef.current.trim() ? toEditorJsDocument(initialValueRef.current) : legacyTextToDocument(""),
-        holder: holderRef.current,
+        holder: holderRef.current as HTMLDivElement,
         inlineToolbar: true,
         placeholder: "Write your post like a Notion page...",
         tools: {
-          checklist: { class: Checklist, inlineToolbar: true },
+          checklist: { class: Checklist as any, inlineToolbar: true },
           code: CodeTool,
           delimiter: Delimiter,
-          header: { class: Header, inlineToolbar: ["marker", "link"] },
+          header: { class: Header as any, inlineToolbar: ["marker", "link"] },
           inlineCode: InlineCode,
-          list: { class: List, inlineToolbar: true },
+          list: { class: List as any, inlineToolbar: true },
           marker: Marker,
-          paragraph: { class: Paragraph, inlineToolbar: true },
-          quote: { class: Quote, inlineToolbar: true },
+          paragraph: { class: Paragraph as any, inlineToolbar: true },
+          quote: { class: Quote as any, inlineToolbar: true },
         },
         async onChange() {
           if (!editorRef.current || isApplyingExternalValueRef.current) {

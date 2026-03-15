@@ -13,20 +13,7 @@ import { useGsapReveal } from "../hooks/useGsapReveal";
 import { motion } from "framer-motion";
 import type { About, Project, Skill } from "../types";
 
-const focusAreas = [
-  {
-    title: "Backend Architecture",
-    items: ["REST API Design", "Database Optimization", "Event-Driven Systems", "Middleware Pipelines", "Auth & RBAC", "Cron Jobs & Background Tasks"],
-  },
-  {
-    title: "Real-Time & Communications",
-    items: ["WebSockets integration", "Laravel Echo & Pusher", "Multi-channel notifications", "Telegram Bot API", "Mail & SMS pipelines"],
-  },
-  {
-    title: "External Integrations",
-    items: ["Stripe payments", "PayPal integration", "M-Pesa workflows", "Twilio SMS", "Third-party Webhook processing"],
-  },
-];
+
 
 export function HomePage() {
   const scopeRef = useRef<HTMLElement | null>(null);
@@ -61,15 +48,18 @@ export function HomePage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, staggerChildren: 0.2 }}
-              className="mt-8 hero-giant-text flex flex-col gap-2"
+              className="mt-8 hero-giant-text flex flex-col gap-2 uppercase tracking-tighter"
             >
-              <motion.span>Backend</motion.span>
-              <motion.span>Systems</motion.span>
-              <motion.span className="text-[#a5a5a5]">Engineer</motion.span>
+              {(() => {
+                const words = (about.headline || "Backend Systems Engineer").split(" ");
+                return words.map((word, i) => (
+                  <motion.span key={i} className={word.length < 4 || i === words.length - 1 ? "text-[#a5a5a5]" : ""}>{word}</motion.span>
+                ));
+              })()}
             </motion.h1>
 
-            <p className="mt-12 max-w-2xl font-mono text-base leading-relaxed text-[#b6b6b6]">
-              I design and build scalable backend systems, real-time workflows, and production-grade APIs.
+            <p className="mt-12 max-w-2xl font-mono text-base leading-relaxed text-[#b6b6b6] whitespace-pre-line">
+              {about.subheadline || "I design and build scalable backend systems, real-time workflows, and production-grade APIs."}
             </p>
           </section>
 
@@ -110,9 +100,8 @@ export function HomePage() {
                   <h2 className="font-sans text-5xl font-bold tracking-tight text-white mb-8 leading-tight">
                     Inside My<br />Engineering Core
                   </h2>
-                  <p className="font-mono text-[0.95rem] leading-relaxed text-[#b6b6b6]">
-                    I design and build <span className="text-[#f4f1eb] bg-[#222] px-1">scalable backend systems, real-time workflows, and production-grade APIs</span>. My focus is on system design, database performance, and reliable integrations — the plumbing that keeps large systems running.<br /><br />
-                    Currently working on high-volume logistics systems, payment integrations, and real-time notification pipelines.
+                  <p className="font-mono text-[0.95rem] leading-relaxed text-[#b6b6b6] whitespace-pre-line">
+                    {about.bio || "I design and build scalable backend systems..."}
                   </p>
                 </div>
 
@@ -131,10 +120,10 @@ export function HomePage() {
                 <SectionComment label="In a previous life" />
                 <div className="mt-10 flex flex-col divide-y divide-[#222]">
                   {about.timeline?.length ? about.timeline.map((item) => (
-                    <div key={item.period + item.title} className="grid grid-cols-[120px_1fr_1fr] gap-8 py-8 items-start font-mono text-sm">
+                    <div key={item.period + item.title} className="grid grid-cols-[120px_1fr_1fr] gap-8 py-8 items-start font-mono text-sm max-md:grid-cols-1 max-md:gap-4 max-md:py-6">
                       <span className="text-[#f4f1b5] font-bold">{item.period}</span>
                       <strong className="text-white text-base leading-tight">{item.title}</strong>
-                      <span className="text-[#a5a5a5]">{item.description}</span>
+                      <span className="text-[#a5a5a5] whitespace-pre-wrap">{item.description}</span>
                     </div>
                   )) : (
                     <>
@@ -160,13 +149,13 @@ export function HomePage() {
             <SectionComment label="What I do" />
 
             <div className="mt-12 space-y-20">
-              {focusAreas.map((service, index) => (
-                <div key={service.title}>
+              {about.stats?.length ? about.stats.map((service, index) => (
+                <div key={service.label}>
                   <h3 className="text-3xl font-bold font-sans text-white mb-8 tracking-tight">
-                    {index + 1}. {service.title}
+                    {index + 1}. {service.label}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-8">
-                    {service.items.map((item) => (
+                    {service.value.split(',').map(item => item.trim()).filter(Boolean).map((item) => (
                       <div key={item} className="flex gap-3 font-mono text-sm text-[#b6b6b6]">
                         <span className="text-[#555]">•</span>
                         <span>{item}</span>
@@ -174,7 +163,9 @@ export function HomePage() {
                     ))}
                   </div>
                 </div>
-              ))}
+              )) : (
+                <div className="text-[#a5a5a5] font-mono text-sm border border-white/5 border-dashed p-8">No focus areas added yet. Manage this in the admin panel.</div>
+              )}
             </div>
           </section>
 

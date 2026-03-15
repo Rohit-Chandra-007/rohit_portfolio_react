@@ -38,12 +38,19 @@ export function SkillsAdminPage() {
         onEdit={setDraft}
         onDelete={(skill) => token && void api.deleteSkill(token, skill.id).then(() => { refresh(); })}
       />
-      <form onSubmit={handleSubmit} className="rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-glow">
-        <h2 className="font-display text-2xl font-semibold text-white">{draft.id ? "Edit skill" : "New skill"}</h2>
-        <input value={draft.name ?? ""} onChange={(event) => setDraft({ ...draft, name: event.target.value })} placeholder="Skill name" className="mt-4 w-full rounded-2xl border border-white/10 bg-ink/60 px-4 py-3 text-white" />
-        <input value={draft.category ?? ""} onChange={(event) => setDraft({ ...draft, category: event.target.value })} placeholder="Category" className="mt-4 w-full rounded-2xl border border-white/10 bg-ink/60 px-4 py-3 text-white" />
-        <input value={draft.proficiency ?? 80} onChange={(event) => setDraft({ ...draft, proficiency: Number(event.target.value) })} type="number" min="1" max="100" className="mt-4 w-full rounded-2xl border border-white/10 bg-ink/60 px-4 py-3 text-white" />
-        <button type="submit" className="mt-5 rounded-full bg-aqua px-5 py-3 font-medium text-ink">Save skill</button>
+      <form onSubmit={handleSubmit} className="border border-white/5 bg-[#151515] p-5 flex flex-col font-mono text-sm self-start">
+        <h2 className="font-mono text-2xl font-bold text-white mb-6">{draft.id ? "Edit skill" : "New skill"}</h2>
+
+        <label className="text-[#a5a5a5] mb-2">Skill name</label>
+        <input value={draft.name ?? ""} onChange={(event) => setDraft({ ...draft, name: event.target.value })} placeholder="Skill name" className="mb-6 w-full border border-white/10 bg-[#111] px-4 py-3 text-white focus:outline-none focus:border-green-500/50" />
+
+        <label className="text-[#a5a5a5] mb-2">Category</label>
+        <input value={draft.category ?? ""} onChange={(event) => setDraft({ ...draft, category: event.target.value })} placeholder="Category" className="mb-6 w-full border border-white/10 bg-[#111] px-4 py-3 text-white focus:outline-none focus:border-green-500/50" />
+
+        <label className="text-[#a5a5a5] mb-2">Proficiency (1-100)</label>
+        <input value={draft.proficiency ?? 80} onChange={(event) => setDraft({ ...draft, proficiency: Number(event.target.value) })} type="number" min="1" max="100" className="mb-6 w-full border border-white/10 bg-[#111] px-4 py-3 text-white focus:outline-none focus:border-green-500/50" />
+
+        <button type="submit" className="mt-4 border border-green-500 text-green-500 hover:bg-green-500/10 transition-colors px-6 py-3 font-bold uppercase text-xs tracking-widest text-center self-start">Save skill</button>
       </form>
     </div>
   );

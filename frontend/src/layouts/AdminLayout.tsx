@@ -11,7 +11,7 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-mesh px-4 py-6 md:px-6">
+    <div className="min-h-screen bg-[#111] font-mono text-[#a5a5a5] px-4 py-6 md:px-6">
       <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-[280px_1fr]">
         <AdminSidebar />
         <div className="space-y-6">

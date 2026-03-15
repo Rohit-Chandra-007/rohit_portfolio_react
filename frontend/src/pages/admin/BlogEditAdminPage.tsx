@@ -34,7 +34,7 @@ export function BlogEditAdminPage() {
 
   if (!draft) {
     return (
-      <div className="rounded-[28px] border border-white/10 bg-white/5 p-6 text-slate-300 shadow-glow">
+      <div className="border border-white/5 bg-[#151515] p-6 font-mono text-[#a5a5a5]">
         Loading article...
       </div>
     );

@@ -38,14 +38,25 @@ export function ProjectsAdminPage() {
         onEdit={setDraft}
         onDelete={(project) => token && void api.deleteProject(token, project.id).then(() => { refresh(); })}
       />
-      <form onSubmit={handleSubmit} className="rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-glow">
-        <h2 className="font-display text-2xl font-semibold text-white">{draft.id ? "Edit project" : "New project"}</h2>
-        <input value={draft.title ?? ""} onChange={(event) => setDraft({ ...draft, title: event.target.value })} placeholder="Title" className="mt-4 w-full rounded-2xl border border-white/10 bg-ink/60 px-4 py-3 text-white" />
-        <input value={draft.summary ?? ""} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} placeholder="Summary" className="mt-4 w-full rounded-2xl border border-white/10 bg-ink/60 px-4 py-3 text-white" />
-        <textarea value={draft.description ?? ""} onChange={(event) => setDraft({ ...draft, description: event.target.value })} placeholder="Description" rows={5} className="mt-4 w-full rounded-2xl border border-white/10 bg-ink/60 px-4 py-3 text-white" />
-        <input value={draft.tech_stack?.join(", ") ?? ""} onChange={(event) => setDraft({ ...draft, tech_stack: event.target.value.split(",").map((item) => item.trim()).filter(Boolean) })} placeholder="Tech stack, comma separated" className="mt-4 w-full rounded-2xl border border-white/10 bg-ink/60 px-4 py-3 text-white" />
-        <input value={draft.image_urls?.join(", ") ?? ""} onChange={(event) => setDraft({ ...draft, image_urls: event.target.value.split(",").map((item) => item.trim()).filter(Boolean) })} placeholder="Image URLs, comma separated" className="mt-4 w-full rounded-2xl border border-white/10 bg-ink/60 px-4 py-3 text-white" />
-        <button type="submit" className="mt-5 rounded-full bg-aqua px-5 py-3 font-medium text-ink">Save project</button>
+      <form onSubmit={handleSubmit} className="border border-white/5 bg-[#151515] p-5 flex flex-col font-mono text-sm self-start">
+        <h2 className="font-mono text-2xl font-bold text-white mb-6">{draft.id ? "Edit Project" : "New Project"}</h2>
+
+        <label className="text-[#a5a5a5] mb-2">Title</label>
+        <input value={draft.title ?? ""} onChange={(event) => setDraft({ ...draft, title: event.target.value })} placeholder="Title" className="mb-6 w-full border border-white/10 bg-[#111] px-4 py-3 text-white focus:outline-none focus:border-green-500/50" />
+
+        <label className="text-[#a5a5a5] mb-2">Summary</label>
+        <input value={draft.summary ?? ""} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} placeholder="Summary" className="mb-6 w-full border border-white/10 bg-[#111] px-4 py-3 text-white focus:outline-none focus:border-green-500/50" />
+
+        <label className="text-[#a5a5a5] mb-2">Description</label>
+        <textarea value={draft.description ?? ""} onChange={(event) => setDraft({ ...draft, description: event.target.value })} placeholder="Description" rows={5} className="mb-6 w-full border border-white/10 bg-[#111] px-4 py-3 text-white focus:outline-none focus:border-green-500/50 resize-y" />
+
+        <label className="text-[#a5a5a5] mb-2">Tech Stack (CSV)</label>
+        <input value={draft.tech_stack?.join(", ") ?? ""} onChange={(event) => setDraft({ ...draft, tech_stack: event.target.value.split(",").map((item) => item.trim()).filter(Boolean) })} placeholder="Tech stack, comma separated" className="mb-6 w-full border border-white/10 bg-[#111] px-4 py-3 text-white focus:outline-none focus:border-green-500/50" />
+
+        <label className="text-[#a5a5a5] mb-2">Image URLs (CSV)</label>
+        <input value={draft.image_urls?.join(", ") ?? ""} onChange={(event) => setDraft({ ...draft, image_urls: event.target.value.split(",").map((item) => item.trim()).filter(Boolean) })} placeholder="Image URLs, comma separated" className="mb-6 w-full border border-white/10 bg-[#111] px-4 py-3 text-white focus:outline-none focus:border-green-500/50" />
+
+        <button type="submit" className="mt-4 border border-green-500 text-green-500 hover:bg-green-500/10 transition-colors px-6 py-3 font-bold uppercase text-xs tracking-widest text-center self-start">Save project</button>
       </form>
     </div>
   );

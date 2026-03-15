@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { fallbackAbout, fallbackBlogs, fallbackProjects, fallbackSkills } from "../data/fallback";
 import type { About, Blog, Project, SkillGroups } from "../types";
+import { api } from "../api/client";
 
 export type PublicSiteData = {
   about: About;
@@ -34,8 +35,22 @@ export function PublicSiteDataProvider({
   children: ReactNode;
   initialData?: PublicSiteData;
 }) {
+  const [data, setData] = useState<PublicSiteData>(initialData ?? getBrowserInitialData());
+
+  useEffect(() => {
+    // Dynamically fetch from backend on mount so the connection between components isn't broken
+    Promise.all([
+      api.getAbout(),
+      api.getBlogs(),
+      api.getProjects(),
+      api.getSkills(),
+    ]).then(([about, blogs, projects, skills]) => {
+      setData({ about, blogs, projects, skills });
+    }).catch(console.error);
+  }, []);
+
   return (
-    <PublicSiteDataContext.Provider value={initialData ?? getBrowserInitialData()}>
+    <PublicSiteDataContext.Provider value={data}>
       {children}
     </PublicSiteDataContext.Provider>
   );

@@ -7,3 +7,7 @@ declare global {
     __PUBLIC_SITE_DATA__?: PublicSiteData;
   }
 }
+
+declare module '@editorjs/checklist';
+declare module '@editorjs/marker';
+declare module '@editorjs/inline-code';
